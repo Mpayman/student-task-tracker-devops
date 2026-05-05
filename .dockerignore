@@ -1,0 +1,6 @@
+.git
+.github
+docs
+infra/.terraform
+infra/generated
+*.log
