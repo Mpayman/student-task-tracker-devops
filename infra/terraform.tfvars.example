@@ -1,0 +1,3 @@
+app_name     = "Student Task Tracker"
+docker_image = "student-task-tracker:latest"
+host_port    = 8080
