@@ -1,23 +1,23 @@
-# Student Task Tracker - Simple DevOps Project
+# Student Task Tracker - DevOps Final Project
 
-This is a very small static website used to demonstrate a basic DevOps workflow:
+A lightweight Student Task Management site developed to show the basic process of creating an app, using version control, containerizing, automating CI/CD, and simulating Infrastructure as Code.
 
-1. Development with HTML, CSS, and JavaScript
-2. Version control with Git
-3. Containerization with Docker
-4. CI/CD with a local pipeline script and GitHub Actions
-5. Infrastructure as Code simulation with Terraform
+The application is kept as simple as possible, so that the DevOps process can be clearly explained during the demonstration.
 
-The application is intentionally simple so it is easy to edit, understand, and
-explain in a class presentation.
+## Project Overview
+
+Student Task Tracker is a static web application designed using HTML, CSS and JavaScript. It assists students to plan academic activities, prioritize them, and accomplish activities from an active list of tasks.
+
+The DevOps portion of the project incorporates a Dockerfile for containerization, a GitHub Actions CI workflow, a local pipeline script and Terraform files for simulating local infrastructure.
 
 ## Application Features
 
-- Shows a student task list
+- Shows a student academic task list
 - Lets the user add a new task
-- Lets the user choose task priority
-- Lets the user mark a task as done
+- Lets the user choose a priority level
+- Lets the user complete/remove finished tasks
 - Stores tasks in browser local storage
+- Uses a clean, responsive academic dashboard design
 
 ## Project Structure
 
@@ -27,34 +27,48 @@ simple-devops-project/
     index.html
     styles.css
     script.js
-  docs/
-    project-report.md
-    video-demo-script.md
+
+  .github/
+    workflows/
+      ci.yml
+
+  scripts/
+    local-pipeline.ps1
+
   infra/
+    README.md
     main.tf
     variables.tf
     outputs.tf
     terraform.tfvars.example
-  scripts/
-    local-pipeline.ps1
-  .github/
-    workflows/
-      ci.yml
+
   Dockerfile
   README.md
+  .gitignore
+  .dockerignore
 ```
 
-## Run the App Without Docker
+## Prerequisites
 
-Open this file in a browser:
+Before running this project, install:
+
+- Git
+- Docker Desktop
+- Terraform
+- PowerShell
+- A modern web browser
+
+## Run the Application Without Docker
+
+Open the application directly in a browser:
 
 ```text
 app/index.html
 ```
 
-This is useful for quick development.
+This allows quick testing of the HTML, CSS, and JavaScript files.
 
-## Run the App With Docker
+## Run the Application With Docker
 
 Build the Docker image:
 
@@ -62,32 +76,60 @@ Build the Docker image:
 docker build -t student-task-tracker:latest .
 ```
 
-Run the container:
+Run the Docker container:
 
 ```powershell
 docker run --rm -p 8080:80 student-task-tracker:latest
 ```
 
-Open the application:
+Open the application in the browser:
 
 ```text
 http://localhost:8080
 ```
 
-## Run the Local CI/CD Pipeline
+Docker runs the website inside a container using Nginx. This makes the application more consistent and easier to demonstrate as a deployment environment.
 
-The local pipeline checks files, tests the app title, builds the Docker image,
-runs the container, tests the web page, and removes the test container.
+## Run the Local Pipeline
 
-Run this from the project root:
+The local pipeline script tests the required files, tests application title, builds docker image, runs it, tests web page and removes demo container.
+
+Run this command from the project root:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/local-pipeline.ps1
 ```
 
-## Run the Terraform Simulation
+Expected final message:
 
-Go to the `infra` folder:
+```text
+Pipeline completed successfully.
+```
+
+## GitHub Actions CI
+
+The GitHub Actions workflow is located at:
+
+```text
+.github/workflows/ci.yml
+```
+
+The workflow executes during code pushed to the `main` or `dev` branch and when pull request is opened for main.
+
+The CI workflow:
+
+- Checks required project files
+- Validates important application content
+- Confirms the JavaScript local storage feature exists
+- Builds the Docker image
+
+## Terraform Infrastructure Simulation
+
+The terraform files are stored in the `infra` folder.
+
+In this project Terraform simulates Infrastructure as Code by creating a local generated file with deployment information instead of creating real cloud resources.
+
+Run these commands from the `infra` folder:
 
 ```powershell
 cd infra
@@ -96,51 +138,41 @@ terraform plan
 terraform apply
 ```
 
-Terraform creates this generated file:
+When Terraform asks for confirmation, type:
 
 ```text
-infra/generated/deployment-notes.txt
+yes
 ```
 
-To remove it:
+To remove the generated infrastructure file:
 
 ```powershell
 terraform destroy
 ```
 
-## Git Workflow Used
+## Git Workflow
 
 This project uses a simple Git workflow:
 
-- `main` branch for final working code
-- `dev` branch for development work
-- meaningful commits for each project stage
+- `main` branch for the final working version
+- `dev` branch for development changes
+- Meaningful commits for each stage of the project
 
 Example commands:
 
 ```powershell
 git checkout -b dev
 git add .
-git commit -m "Create static task tracker application"
+git commit -m "Update student task tracker interface"
 git checkout main
 git merge dev
 ```
 
-## CI/CD Workflow
-
-The GitHub Actions file is located at:
-
-```text
-.github/workflows/ci.yml
-```
-
-It runs when code is pushed to `main` or `dev`. It checks important files, runs a
-small test, and builds the Docker image.
-
 ## Tools Used
 
-- HTML, CSS, JavaScript: application development
-- Git: version control
-- Docker: containerization
-- GitHub Actions: CI/CD pipeline
-- Terraform: Infrastructure as Code simulation
+- HTML, CSS, and JavaScript for application development
+- Git and GitHub for version control
+- Docker and Nginx for containerization
+- GitHub Actions for CI automation
+- PowerShell for the local pipeline script
+- Terraform for Infrastructure as Code simulation

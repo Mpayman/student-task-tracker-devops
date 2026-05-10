@@ -1,4 +1,4 @@
-name: Simple DevOps CI
+name: Student Task Tracker CI
 
 on:
   push:
@@ -17,16 +17,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required files
+      - name: Check required project files
         run: |
           test -f app/index.html
           test -f app/styles.css
           test -f app/script.js
           test -f Dockerfile
           test -f infra/main.tf
+          test -f infra/variables.tf
+          test -f infra/outputs.tf
 
-      - name: Run simple app test
-        run: grep -q "Student Task Tracker" app/index.html
+      - name: Validate application content
+        run: |
+          grep -q "Student Task Tracker" app/index.html
+          grep -q "localStorage" app/script.js
 
       - name: Build Docker image
         run: docker build -t student-task-tracker:ci .

@@ -1,10 +1,10 @@
 const defaultTasks = [
-  { name: "Create application files", priority: "High" },
-  { name: "Build Docker image", priority: "Medium" },
-  { name: "Run CI/CD pipeline script", priority: "Medium" },
-  { name: "Simulate infrastructure with Terraform", priority: "Low" }
+  { name: "Finish the DevOps project report", priority: "High" },
+  { name: "Prepare the project demonstration video", priority: "High" },
+  { name: "Push the final project files to GitHub", priority: "Medium" },
+  { name: "Build and run the project using Docker", priority: "Medium" },
+  { name: "Review the Terraform simulation output", priority: "Low" },
 ];
-
 const taskForm = document.querySelector("#task-form");
 const taskNameInput = document.querySelector("#task-name");
 const taskPriorityInput = document.querySelector("#task-priority");
@@ -32,7 +32,7 @@ function renderTasks() {
       <span class="task-name">${task.name}</span>
       <span class="task-meta">
         <span class="priority ${task.priority}">${task.priority}</span>
-        <button class="secondary-button" type="button" data-index="${index}">Done</button>
+        <button class="secondary-button" type="button" data-index="${index}">Complete</button>
       </span>
     `;
 

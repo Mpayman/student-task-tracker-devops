@@ -1,48 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Task Tracker</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="page">
-    <section class="header">
-      <p class="label">Simple DevOps Project</p>
-      <h1>Student Task Tracker</h1>
-      <p class="intro">
-        A small static web application used to demonstrate development, Git,
-        Docker, CI/CD, and Terraform in one easy project.
-      </p>
-    </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Task Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="header">
+        <p class="label">DevOps Final Project</p>
+        <h1>Student Task Tracker</h1>
+        <p class="intro">
+          A simple task management website that helps students organize academic
+          work, track important deadlines, and manage project responsibilities.
+          This application is also used to demonstrate a basic DevOps workflow
+          with Git, Docker, CI/CD, and Terraform.
+        </p>
+      </section>
 
-    <section class="panel">
-      <h2>Add a Task</h2>
-      <form id="task-form" class="task-form">
-        <label for="task-name">Task name</label>
-        <input id="task-name" name="task-name" type="text" placeholder="Example: Build Docker image" required>
+      <section class="panel">
+        <h2>Add a New Task</h2>
+        <form id="task-form" class="task-form">
+          <label for="task-name">Task Description</label>
+          <input
+            id="task-name"
+            name="task-name"
+            type="text"
+            placeholder="Example: Finish the DevOps project report"
+            required
+          />
 
-        <label for="task-priority">Priority</label>
-        <select id="task-priority" name="task-priority">
-          <option value="Low">Low</option>
-          <option value="Medium" selected>Medium</option>
-          <option value="High">High</option>
-        </select>
+          <label for="task-priority">Priority Level</label>
+          <select id="task-priority" name="task-priority">
+            <option value="Low">Low Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="High">High Priority</option>
+          </select>
 
-        <button type="submit">Add Task</button>
-      </form>
-    </section>
+          <button type="submit">Add Task</button>
+        </form>
+      </section>
 
-    <section class="panel">
-      <div class="list-header">
-        <h2>Project Tasks</h2>
-        <button id="clear-tasks" class="secondary-button" type="button">Reset</button>
-      </div>
-      <ul id="task-list" class="task-list" aria-live="polite"></ul>
-    </section>
-  </main>
+      <section class="panel">
+        <div class="list-header">
+          <h2>My Academic Task List</h2>
+          <button id="clear-tasks" class="secondary-button" type="button">
+            Reset Tasks
+          </button>
+        </div>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
